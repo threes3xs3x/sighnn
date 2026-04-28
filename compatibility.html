@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Совместимость по знакам</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+            background: #13111c;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .compatibility-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .compatibility-title {
+            text-align: center;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .compatibility-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #c0b0e0;
+            margin-bottom: 50px;
+        }
+        .compatibility-form {
+            background: rgba(45, 38, 65, 0.7);
+            border-radius: 32px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .select-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .select-group label {
+            display: block;
+            color: #ffd966;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .compatibility-select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(220, 190, 255, 0.4);
+            background: rgba(30, 25, 45, 0.9);
+            color: #ffffff;
+            font-size: 1em;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a, #4a3a70);
+            color: #ffffff;
+        }
+        .secondary-btn {
+            background: rgba(55, 48, 75, 0.8);
+            color: #e8d9ff;
+            text-decoration: none;
+        }
+        .compatibility-card {
+            background: rgba(45, 38, 65, 0.85);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+        }
+        .percent-bar-container {
+            background: rgba(30, 25, 45, 0.9);
+            border-radius: 30px;
+            height: 20px;
+            overflow: hidden;
+            margin: 20px 0 10px;
+        }
+        .percent-bar {
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.5s ease;
+        }
+        .percent-value {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #ffd966;
+        }
+        .compatibility-tip {
+            background: rgba(100, 80, 140, 0.2);
+            border-radius: 24px;
+            padding: 25px;
+            margin-top: 25px;
+            border-left: 4px solid #ffd966;
+        }
+        .compatibility-footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .header {
+            background: rgba(20, 15, 30, 0.95);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: #c6b5f0;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 25px;
+        }
+        .footer {
+            background: rgba(15, 10, 25, 0.98);
+            border-top: 3px solid rgba(255, 215, 0, 0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 {
+            color: #ffd966;
+            margin-bottom: 20px;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li a {
+            color: #c6b5f0;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .footer-bottom {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="compatibility-page">
+            <h1 class="compatibility-title">💞 Совместимость по знакам зодиака 💞</h1>
+            <p class="compatibility-subtitle">Выберите два знака и узнайте, насколько вы подходите друг другу</p>
+
+            <div class="compatibility-form">
+                <div class="select-group">
+                    <label for="sign1">Ваш знак</label>
+                    <select id="sign1" class="compatibility-select">
+                        <option value="aries">♈ Овен</option><option value="taurus">♉ Телец</option>
+                        <option value="gemini">♊ Близнецы</option><option value="cancer">♋ Рак</option>
+                        <option value="leo">♌ Лев</option><option value="virgo">♍ Дева</option>
+                        <option value="libra">♎ Весы</option><option value="scorpio">♏ Скорпион</option>
+                        <option value="sagittarius">♐ Стрелец</option><option value="capricorn">♑ Козерог</option>
+                        <option value="aquarius">♒ Водолей</option><option value="pisces">♓ Рыбы</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label for="sign2">Знак партнера</label>
+                    <select id="sign2" class="compatibility-select">
+                        <option value="aries">♈ Овен</option><option value="taurus">♉ Телец</option>
+                        <option value="gemini">♊ Близнецы</option><option value="cancer">♋ Рак</option>
+                        <option value="leo">♌ Лев</option><option value="virgo">♍ Дева</option>
+                        <option value="libra">♎ Весы</option><option value="scorpio">♏ Скорпион</option>
+                        <option value="sagittarius">♐ Стрелец</option><option value="capricorn">♑ Козерог</option>
+                        <option value="aquarius">♒ Водолей</option><option value="pisces">♓ Рыбы</option>
+                    </select>
+                </div>
+
+                <button class="btn primary-btn" onclick="checkCompatibility()">✨ Узнать совместимость ✨</button>
+            </div>
+
+            <div id="compatibilityResult" class="compatibility-result" style="display: none;"></div>
+
+            <div class="compatibility-footer">
+                <a href="catalog.html" class="btn secondary-btn">🛍️ Назад в магазин</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section"><h4>✨ Sign of the Times</h4><p>Астрологические талисманы по дате рождения</p></div>
+            <div class="footer-section"><h4>Навигация</h4><ul><li><a href="catalog.html">Магазин</a></li><li><a href="blog.html">Статьи</a></li></ul></div>
+            <div class="footer-section"><h4>Контакты</h4><ul><li><a href="#" onclick="alert('Telegram: @sevenh33ls')">Telegram</a></li></ul></div>
+            <div class="footer-bottom"><p>© 2026 Sign of the Times</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const compatibility = {
+            aries: { aries:85, taurus:65, gemini:80, cancer:55, leo:90, virgo:45, libra:75, scorpio:70, sagittarius:85, capricorn:50, aquarius:75, pisces:55 },
+            taurus: { aries:65, taurus:80, gemini:60, cancer:85, leo:55, virgo:90, libra:65, scorpio:75, sagittarius:50, capricorn:85, aquarius:55, pisces:80 },
+            gemini: { aries:80, taurus:60, gemini:75, cancer:55, leo:85, virgo:65, libra:90, scorpio:50, sagittarius:80, capricorn:45, aquarius:85, pisces:55 },
+            cancer: { aries:55, taurus:85, gemini:55, cancer:75, leo:60, virgo:70, libra:55, scorpio:90, sagittarius:45, capricorn:65, aquarius:50, pisces:85 },
+            leo: { aries:90, taurus:55, gemini:85, cancer:60, leo:75, virgo:50, libra:80, scorpio:70, sagittarius:85, capricorn:55, aquarius:65, pisces:50 },
+            virgo: { aries:45, taurus:90, gemini:65, cancer:70, leo:50, virgo:80, libra:55, scorpio:75, sagittarius:45, capricorn:85, aquarius:50, pisces:80 },
+            libra: { aries:75, taurus:65, gemini:90, cancer:55, leo:80, virgo:55, libra:85, scorpio:65, sagittarius:75, capricorn:55, aquarius:85, pisces:60 },
+            scorpio: { aries:70, taurus:75, gemini:50, cancer:90, leo:70, virgo:75, libra:65, scorpio:80, sagittarius:55, capricorn:70, aquarius:50, pisces:85 },
+            sagittarius: { aries:85, taurus:50, gemini:80, cancer:45, leo:85, virgo:45, libra:75, scorpio:55, sagittarius:80, capricorn:55, aquarius:85, pisces:60 },
+            capricorn: { aries:50, taurus:85, gemini:45, cancer:65, leo:55, virgo:85, libra:55, scorpio:70, sagittarius:55, capricorn:85, aquarius:60, pisces:70 },
+            aquarius: { aries:75, taurus:55, gemini:85, cancer:50, leo:65, virgo:50, libra:85, scorpio:50, sagittarius:85, capricorn:60, aquarius:80, pisces:55 },
+            pisces: { aries:55, taurus:80, gemini:55, cancer:85, leo:50, virgo:80, libra:60, scorpio:85, sagittarius:60, capricorn:70, aquarius:55, pisces:85 }
+        };
+
+        const signNames = { aries:"Овен", taurus:"Телец", gemini:"Близнецы", cancer:"Рак", leo:"Лев", virgo:"Дева", libra:"Весы", scorpio:"Скорпион", sagittarius:"Стрелец", capricorn:"Козерог", aquarius:"Водолей", pisces:"Рыбы" };
+
+        function getColor(percent) {
+            if (percent >= 80) return '#4caf50';
+            if (percent >= 60) return '#8bc34a';
+            if (percent >= 40) return '#ffc107';
+            return '#f44336';
+        }
+
+        function getTip(s1, s2) {
+            return "Цените различия друг друга — в них ваша сила! Учитесь слышать и поддерживать друг друга.";
+        }
+
+        function checkCompatibility() {
+            const s1 = document.getElementById('sign1').value;
+            const s2 = document.getElementById('sign2').value;
+            const percent = compatibility[s1][s2];
+            const name1 = signNames[s1];
+            const name2 = signNames[s2];
+            const color = getColor(percent);
+
+            document.getElementById('compatibilityResult').innerHTML = `
+                <div class="compatibility-card">
+                    <h2>💞 ${name1} + ${name2} 💞</h2>
+                    <div class="percent-bar-container">
+                        <div class="percent-bar" style="width: ${percent}%; background: ${color};"></div>
+                    </div>
+                    <div class="percent-value">${percent}%</div>
+                    <div class="compatibility-tip">
+                        <h3>✨ Совет паре ✨</h3>
+                        <p>${getTip(s1, s2)}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('compatibilityResult').style.display = 'block';
+            document.getElementById('compatibilityResult').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

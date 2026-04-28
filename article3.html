@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Как очистить и зарядить камень-талисман</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #13111c;
+            min-height: 100vh;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSymbols 60s infinite alternate ease-in-out;
+        }
+        @keyframes floatSymbols {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(2%, -1%) rotate(2deg); }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15px 25px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .article-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .article-container {
+            background: rgba(35, 30, 50, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid rgba(220, 190, 255, 0.25);
+        }
+        .article-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(220, 190, 255, 0.2);
+            padding-bottom: 20px;
+        }
+        .article-main-title {
+            font-size: 2.2em;
+            color: #ffd966;
+            margin-bottom: 15px;
+        }
+        .article-date {
+            color: #8a7aa5;
+            font-size: 0.9em;
+        }
+        .article-content h2 {
+            font-size: 1.6em;
+            color: #ffd966;
+            margin: 30px 0 15px;
+        }
+        .article-content p {
+            color: #d0c0f0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+        .article-content ul, .article-content ol {
+            margin: 20px 0 20px 30px;
+            color: #c0b0e0;
+            line-height: 1.7;
+        }
+        .article-content li {
+            margin: 8px 0;
+        }
+        .article-content strong {
+            color: #ffd966;
+        }
+        .article-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(220, 190, 255, 0.2);
+            text-align: center;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .secondary-btn {
+            background: rgba(55, 48, 75, 0.8);
+            border: 1px solid rgba(210, 180, 255, 0.4);
+            color: #e8d9ff;
+        }
+        .header {
+            background: rgba(20, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: #c6b5f0;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 25px;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(160, 130, 220, 0.15);
+        }
+        .main-content {
+            padding-top: 80px;
+            min-height: calc(100vh - 150px);
+            width: 100%;
+        }
+        .footer {
+            background: rgba(15, 10, 25, 0.98);
+            border-top: 3px solid rgba(255, 215, 0, 0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 {
+            color: #ffd966;
+            margin-bottom: 20px;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        .footer-section ul li a {
+            color: #c6b5f0;
+            text-decoration: none;
+        }
+        .footer-section ul li a:hover {
+            color: #ffd966;
+        }
+        .footer-bottom {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-page">
+            <div class="article-container">
+                <div class="article-header">
+                    <h1 class="article-main-title">💎 Как очистить и зарядить свой камень-талисман</h1>
+                    <p class="article-date">Опубликовано: 29 марта 2025</p>
+                </div>
+
+                <div class="article-content">
+                    <p>Камень-талисман — это не просто красивое украшение. Он накапливает энергию, включая негативную, поэтому нуждается в регулярной очистке и зарядке.</p>
+
+                    <h2>Когда нужно очищать камень?</h2>
+                    <ul>
+                        <li>После покупки (камень мог накопить чужую энергию)</li>
+                        <li>После стрессовых событий</li>
+                        <li>Если камень потускнел или потерял блеск</li>
+                        <li>Раз в месяц для профилактики</li>
+                    </ul>
+
+                    <h2>5 способов очистить камень</h2>
+                    <ol>
+                        <li><strong>Вода</strong> — промойте камень под проточной водой (кроме гипса и селенита)</li>
+                        <li><strong>Соль</strong> — оставьте камень в миске с солью на ночь</li>
+                        <li><strong>Лунный свет</strong> — положите камень на подоконник в полнолуние</li>
+                        <li><strong>Земля</strong> — закопайте камень в цветочный горшок на сутки</li>
+                        <li><strong>Дым</strong> — окурите камень дымом шалфея или сандала</li>
+                    </ol>
+
+                    <h2>Как зарядить камень</h2>
+                    <p>После очистки камень нужно зарядить. Лучший способ — солнечный свет (утренние лучи) или лунный свет (полнолуние). Во время зарядки подержите камень в руках и мысленно сформулируйте намерение, какую энергию хотите в него вложить.</p>
+
+                    <p>Ваш камень-талисман будет благодарить вас за заботу и служить верой и правдой!</p>
+                </div>
+
+                <div class="article-footer">
+                    <a href="blog.html" class="btn secondary-btn">← Назад к статьям</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>✨ Sign of the Times</h4>
+                <p>Астрологические талисманы, подобранные специально для вас по дате рождения</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="catalog.html">Магазин</a></li>
+                    <li><a href="blog.html">Статьи</a></li>
+                    <li><a href="horoscope.html">Гороскопы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Помощь</h4>
+                <ul>
+                    <li><a href="#" onclick="alert('О нас: астрологический магазин Sign of the Times')">О нас</a></li>
+                    <li><a href="#" onclick="alert('Доставка: почта, СДЭК, Европочта')">Доставка</a></li>
+                    <li><a href="#" onclick="alert('Контакты: Telegram @sevenh33ls')">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Sign of the Times — астрологические талисманы</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

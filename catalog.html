@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times — Астрологический магазин</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили для страницы каталога */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #13111c;
+            min-height: 100vh;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSymbols 60s infinite alternate ease-in-out;
+        }
+        @keyframes floatSymbols {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(2%, -1%) rotate(2deg); }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15px 25px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .catalog-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        /* Кнопки в ряд */
+        .action-buttons-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .circle-btn-wrapper {
+            position: relative;
+        }
+        .circle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 40px;
+            padding: 8px 18px 8px 12px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .circle-arrow {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #ffd966;
+        }
+        .circle-text {
+            font-size: 0.85em;
+            font-weight: 500;
+            color: #ffd966;
+        }
+        .custom-order-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ffd966, #ffb347);
+            color: #1a1a2e;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        /* Большая рамочка */
+        .shop-hero {
+            background: linear-gradient(145deg, rgba(75, 65, 100, 0.98), rgba(55, 45, 80, 0.98));
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-radius: 60px;
+            padding: 40px 100px;
+            margin: 30px auto 50px;
+            text-align: center;
+        }
+        .shop-hero-title {
+            font-size: 3em;
+            background: linear-gradient(135deg, #ffffff, #f0e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .shop-hero-subtitle {
+            font-size: 1.5em;
+            color: #e0c8ff;
+        }
+        .shop-hero-description {
+            color: #e0d0ff;
+            margin: 20px 0;
+        }
+        .shop-hero-btn {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a2e;
+            font-size: 1.5em;
+            font-weight: 700;
+            padding: 18px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        /* Опции */
+        .options-title {
+            text-align: center;
+            font-size: 2.2em;
+            margin: 50px 0 40px;
+            color: #e6d5ff;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .option-card {
+            background: rgba(45, 38, 65, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 35px 25px;
+            text-align: center;
+        }
+        .option-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+        .option-title {
+            font-size: 2em;
+            color: #ffd966;
+            margin-bottom: 15px;
+        }
+        .option-description {
+            color: #c0b0e0;
+            margin-bottom: 25px;
+        }
+        .option-btn {
+            background: transparent;
+            border: 2px solid rgba(220, 190, 255, 0.5);
+            color: #e6d5ff;
+            padding: 12px 35px;
+            font-size: 1.1em;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .featured-option {
+            background: linear-gradient(145deg, rgba(85, 65, 110, 0.8), rgba(65, 45, 90, 0.9));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 50px;
+            padding: 50px;
+            text-align: center;
+        }
+        .featured-content h3 {
+            font-size: 2.4em;
+            color: #ffd966;
+            margin-bottom: 15px;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a 0%, #4a3a70 100%);
+            color: #ffffff;
+        }
+        @media (max-width: 900px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .shop-hero { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="catalog-page">
+        <!-- Две кнопки в ряд -->
+        <div class="action-buttons-top">
+            <div class="circle-btn-wrapper">
+                <a href="index.html" class="circle-btn" title="Узнать свой камень">
+                    <span class="circle-arrow">←</span>
+                    <span class="circle-text">Узнать свой камень</span>
+                </a>
+            </div>
+            <div class="order-custom-btn-wrapper">
+                <a href="result.html" class="custom-order-btn" title="Заказать свой камень">
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-text">Заказать свой набор</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Большая рамочка -->
+        <div class="shop-hero">
+            <h1 class="shop-hero-title">✨ Астрологический магазин ✨</h1>
+            <p class="shop-hero-subtitle">Sign of the Times</p>
+            <div class="shop-hero-description">
+                <p>Мы создаем персональные наборы натуральных камней и ароматов, подобранные специально для вас по дате рождения.</p>
+                <p>Каждый набор — это не просто украшение, а ваш личный талисман, усиливающий энергетику и приносящий гармонию.</p>
+            </div>
+            <div class="shop-hero-btn-wrapper">
+                <a href="order.html" class="shop-hero-btn">✨ Перейти к заказу ✨</a>
+            </div>
+        </div>
+
+        <h2 class="options-title">Исследуйте мир астрологии</h2>
+
+        <div class="options-grid">
+            <div class="option-card">
+                <div class="option-icon">📚</div>
+                <h3 class="option-title">Статьи</h3>
+                <p class="option-description">Полезные материалы о камнях, астрологии и самопознании</p>
+                <a href="blog.html" class="option-btn">Читать</a>
+            </div>
+            <div class="option-card">
+                <div class="option-icon">🌟</div>
+                <h3 class="option-title">Гороскоп на год</h3>
+                <p class="option-description">Узнайте, что звезды приготовили вам в этом году</p>
+                <a href="horoscope.html" class="option-btn">Смотреть</a>
+            </div>
+            <div class="option-card">
+                <div class="option-icon">💞</div>
+                <h3 class="option-title">Совместимость</h3>
+                <p class="option-description">Проверьте совместимость по знакам зодиака</p>
+                <a href="compatibility.html" class="option-btn">Узнать</a>
+            </div>
+            <div class="option-card">
+                <div class="option-icon">🎙️</div>
+                <h3 class="option-title">Подкасты</h3>
+                <p class="option-description">Слушайте астрологические разборы и интервью</p>
+                <a href="podcasts.html" class="option-btn">Слушать</a>
+            </div>
+            <div class="option-card">
+                <div class="option-icon">🪐</div>
+                <h3 class="option-title">Натальная карта</h3>
+                <p class="option-description">Рассчитайте свою натальную карту по дате рождения</p>
+                <a href="natal_chart.html" class="option-btn">Рассчитать</a>
+            </div>
+            <div class="option-card">
+                <div class="option-icon">🔮</div>
+                <h3 class="option-title">Карта дня</h3>
+                <p class="option-description">Введите имя, знак зодиака и дату — получите прогноз</p>
+                <a href="card_of_day.html" class="option-btn">Узнать</a>
+            </div>
+        </div>
+
+        <div class="featured-option">
+            <div class="featured-content">
+                <h3>💘 Калькулятор совместимости</h3>
+                <p>Введите свои даты и время рождения — получите процент совместимости с партнером</p>
+                <a href="compatibility_detailed.html" class="btn primary-btn">Рассчитать совместимость</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

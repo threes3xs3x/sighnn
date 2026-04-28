@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Астрологические подкасты</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+            background: #13111c;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .podcasts-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .podcasts-title {
+            text-align: center;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .podcasts-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #c0b0e0;
+            margin-bottom: 50px;
+        }
+        .podcasts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .podcast-card {
+            background: rgba(45, 38, 65, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 30px;
+            border: 1px solid rgba(220, 190, 255, 0.25);
+            transition: transform 0.3s;
+        }
+        .podcast-card:hover { transform: translateY(-8px); border-color: rgba(255,215,0,0.4); }
+        .podcast-number { font-size: 0.9em; color: #ffd966; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .podcast-title { font-size: 1.5em; color: #e0d0ff; margin-bottom: 15px; }
+        .podcast-description { color: #b0a0d0; line-height: 1.6; margin-bottom: 20px; }
+        .podcast-meta { margin-bottom: 20px; }
+        .podcast-duration { color: #a89ac0; font-size: 0.9em; }
+        .btn {
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+        }
+        .podcast-btn {
+            background: transparent;
+            border: 2px solid rgba(220, 190, 255, 0.5);
+            color: #e6d5ff;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a, #4a3a70);
+            color: #ffffff;
+        }
+        .podcasts-footer { text-align: center; margin-top: 30px; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8,5,15,0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #332d47, #27223b);
+            padding: 30px;
+            border-radius: 36px;
+            max-width: 650px;
+            width: 90%;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #c6b5e0;
+        }
+        .modal-footer { text-align: center; margin-top: 20px; }
+        .podcast-player-container h2 { color: #ffd966; margin-bottom: 10px; }
+        .podcast-duration-modal { text-align: center; color: #a89ac0; margin-bottom: 15px; }
+        .podcast-description-modal { background: rgba(100,80,140,0.2); border-radius: 20px; padding: 15px; margin-bottom: 20px; }
+        .audio-player { margin: 20px 0; }
+        .audio-player audio { width: 100%; border-radius: 40px; }
+        .audio-note { text-align: center; font-size: 0.85em; color: #8a7aa5; margin-top: 10px; }
+        .header {
+            background: rgba(20,15,30,0.95);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+        .nav-link { color: #c6b5f0; text-decoration: none; font-size: 0.9em; padding: 6px 12px; border-radius: 25px; }
+        .footer {
+            background: rgba(15,10,25,0.98);
+            border-top: 3px solid rgba(255,215,0,0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 { color: #ffd966; margin-bottom: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li a { color: #c6b5f0; text-decoration: none; cursor: pointer; }
+        .footer-bottom { grid-column: 1/-1; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,215,0,0.2); }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .podcasts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="podcasts-page">
+            <h1 class="podcasts-title">🎙️ Астрологические подкасты 🎙️</h1>
+            <p class="podcasts-subtitle">Слушайте выпуски о камнях, астрологии и тайнах Вселенной</p>
+
+            <div class="podcasts-grid">
+                <div class="podcast-card"><div class="podcast-number">Выпуск 01</div><h3 class="podcast-title">Как работает интуиция и как её развить</h3><p class="podcast-description">Почему мы чувствуем что-то заранее? Как отличить интуицию от страха. Практические упражнения для развития внутреннего голоса.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 52 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(1)">▶ Смотреть</button></div>
+                <div class="podcast-card"><div class="podcast-number">Выпуск 02</div><h3 class="podcast-title">Энергия денег: что мешает финансовому потоку</h3><p class="podcast-description">Денежные блоки, установки из детства, как настроиться на изобилие. Практики для привлечения финансовой энергии.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 45 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(2)">▶ Смотреть</button></div>
+                <div class="podcast-card"><div class="podcast-number">Выпуск 03</div><h3 class="podcast-title">Медитация для начинающих: с чего начать</h3><p class="podcast-description">Простые техники медитации, дыхательные практики, как успокоить ум и найти внутренний покой.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 38 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(3)">▶ Смотреть</button></div>
+                <div class="podcast-card"><div class="podcast-number">Выпуск 04</div><h3 class="podcast-title">Циклы жизни: как понять своё предназначение</h3><p class="podcast-description">Что такое предназначение, как его найти, почему мы проходим через кризисы и что они нам дают.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 60 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(4)">▶ Смотреть</button></div>
+                <div class="podcast-card"><div class="podcast-number">Выпуск 05</div><h3 class="podcast-title">Сновидения: как понять послания подсознания</h3><p class="podcast-description">Как запоминать сны, разбирать символы, осознанные сновидения и работа с подсознанием через сны.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 55 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(5)">▶ Смотреть</button></div>
+                <div class="podcast-card"><div class="podcast-number">Выпуск 06</div><h3 class="podcast-title">Психосоматика: как эмоции влияют на здоровье</h3><p class="podcast-description">Связь эмоций и болезней, как распознать психосоматические сигналы тела, методы работы с эмоциональными блоками.</p><div class="podcast-meta"><span class="podcast-duration">⏱️ 48 мин</span></div><button class="btn podcast-btn" onclick="openPodcast(6)">▶ Смотреть</button></div>
+            </div>
+
+            <div class="podcasts-footer">
+                <a href="catalog.html" class="btn primary-btn">🛍️ Назад в магазин</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="podcastModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePodcastModal()">&times;</span>
+            <div id="podcastContent"></div>
+            <div class="modal-footer">
+                <button onclick="closePodcastModal()" class="btn podcast-btn">← Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section"><h4>✨ Sign of the Times</h4><p>Астрологические талисманы по дате рождения</p></div>
+            <div class="footer-section"><h4>Навигация</h4><ul><li><a href="catalog.html">Магазин</a></li><li><a href="blog.html">Статьи</a></li></ul></div>
+            <div class="footer-section"><h4>Контакты</h4><ul><li><a href="#" onclick="alert('Telegram: @sevenh33ls')">Telegram</a></li></ul></div>
+            <div class="footer-bottom"><p>© 2026 Sign of the Times</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const podcasts = {
+            1: { title: "Как работает интуиция и как её развить", description: "Почему мы чувствуем что-то заранее? Как отличить интуицию от страха. Практические упражнения.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", duration: "52 мин" },
+            2: { title: "Энергия денег: что мешает финансовому потоку", description: "Денежные блоки, установки из детства, как настроиться на изобилие.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", duration: "45 мин" },
+            3: { title: "Медитация для начинающих: с чего начать", description: "Простые техники медитации, дыхательные практики, как успокоить ум.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", duration: "38 мин" },
+            4: { title: "Циклы жизни: как понять своё предназначение", description: "Что такое предназначение, как его найти, почему мы проходим через кризисы.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", duration: "60 мин" },
+            5: { title: "Сновидения: как понять послания подсознания", description: "Как запоминать сны, разбирать символы, осознанные сновидения.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", duration: "55 мин" },
+            6: { title: "Психосоматика: как эмоции влияют на здоровье", description: "Связь эмоций и болезней, как распознать психосоматические сигналы.", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3", duration: "48 мин" }
+        };
+
+        function openPodcast(id) {
+            const p = podcasts[id];
+            if (!p) return;
+            document.getElementById('podcastContent').innerHTML = `
+                <div class="podcast-player-container">
+                    <h2>🎙️ ${p.title}</h2>
+                    <p class="podcast-duration-modal">⏱️ ${p.duration}</p>
+                    <div class="podcast-description-modal"><p>${p.description}</p></div>
+                    <div class="audio-player"><audio controls style="width:100%"><source src="${p.audio}" type="audio/mpeg"></audio></div>
+                    <p class="audio-note">🎧 Нажмите play, чтобы прослушать</p>
+                </div>
+            `;
+            document.getElementById('podcastModal').style.display = 'flex';
+        }
+        function closePodcastModal() {
+            const audio = document.querySelector('#podcastContent audio');
+            if (audio) audio.pause();
+            document.getElementById('podcastModal').style.display = 'none';
+        }
+        window.onclick = function(e) { if (e.target.classList && e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+    </script>
+</body>
+</html>

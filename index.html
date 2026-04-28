@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times — узнай свой камень</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дублирую стили на случай, если style.css не подтянется */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #13111c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSymbols 60s infinite alternate ease-in-out;
+        }
+        @keyframes floatSymbols {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(2%, -1%) rotate(2deg); }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15px 25px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(40, 35, 55, 0.92);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 35px 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(230, 210, 255, 0.25);
+            position: relative;
+            z-index: 10;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2.2em;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            color: #d0c0f0;
+        }
+        .birth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 140px;
+        }
+        label {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: #dccaff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 6px;
+        }
+        input {
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(210, 180, 255, 0.4);
+            background: rgba(30, 25, 45, 0.85);
+            font-size: 1em;
+            color: #ffffff;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a 0%, #4a3a70 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .secondary-btn {
+            background: rgba(55, 48, 75, 0.8);
+            border: 1px solid rgba(210, 180, 255, 0.4);
+            color: #e8d9ff;
+        }
+        .alternative-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(210, 180, 255, 0.2);
+        }
+        .note {
+            text-align: center;
+            font-size: 0.8em;
+            color: #a292c5;
+            margin-top: 20px;
+        }
+        .centered-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="centered-page">
+        <div class="container">
+            <h1>✨ Sign of the Times ✨</h1>
+            <p class="subtitle">Узнай свой камень-талисман по дате рождения</p>
+
+            <div class="birth-form">
+                <div class="form-group">
+                    <label for="name">Как к вам обращаться?</label>
+                    <input type="text" id="name" placeholder="Например: Анна" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="birth_date">Дата рождения</label>
+                    <input type="date" id="birth_date" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="birth_time">Время рождения (если знаете)</label>
+                        <input type="time" id="birth_time">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birth_place">Место рождения (город)</label>
+                        <input type="text" id="birth_place" placeholder="Например: Минск">
+                    </div>
+                </div>
+
+                <button class="btn primary-btn" onclick="calculateAndGoToResult()">Узнать свой камень</button>
+            </div>
+
+            <div class="alternative-link">
+                <p>Уже знаете свой камень?</p>
+                <a href="catalog.html" class="btn secondary-btn">✨ Перейти в магазин ✨</a>
+            </div>
+
+            <p class="note">*Время и место нужны для более точного расчета. Если не знаете — пропустите</p>
+        </div>
+    </div>
+
+    <script>
+        // Данные соответствия знаков
+        const stonesMap = {
+            "Овен": "Гранат",
+            "Телец": "Изумруд",
+            "Близнецы": "Агат",
+            "Рак": "Жемчуг",
+            "Лев": "Янтарь",
+            "Дева": "Нефрит",
+            "Весы": "Опал",
+            "Скорпион": "Гранат",
+            "Стрелец": "Бирюза",
+            "Козерог": "Оникс",
+            "Водолей": "Аметист",
+            "Рыбы": "Аквамарин"
+        };
+
+        const scentsMap = {
+            "Овен": "Имбирь",
+            "Телец": "Ваниль",
+            "Близнецы": "Лаванда",
+            "Рак": "Жасмин",
+            "Лев": "Сандал",
+            "Дева": "Мята",
+            "Весы": "Роза",
+            "Скорпион": "Пачули",
+            "Стрелец": "Кедр",
+            "Козерог": "Ветивер",
+            "Водолей": "Эвкалипт",
+            "Рыбы": "Морской бриз"
+        };
+
+        function getZodiacSign(birthDate) {
+            const date = new Date(birthDate);
+            if (isNaN(date)) return null;
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Овен";
+            if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Телец";
+            if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Близнецы";
+            if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Рак";
+            if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Лев";
+            if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Дева";
+            if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Весы";
+            if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Скорпион";
+            if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Стрелец";
+            if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Козерог";
+            if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Водолей";
+            return "Рыбы";
+        }
+
+        function calculateAndGoToResult() {
+            const name = document.getElementById('name').value;
+            const birthDate = document.getElementById('birth_date').value;
+
+            if (!name || !birthDate) {
+                alert('Пожалуйста, заполните имя и дату рождения');
+                return;
+            }
+
+            const sign = getZodiacSign(birthDate);
+            if (!sign) {
+                alert('Некорректная дата рождения');
+                return;
+            }
+
+            const stone = stonesMap[sign];
+            const scent = scentsMap[sign];
+
+            // Сохраняем данные в localStorage для страницы результата
+            localStorage.setItem('resultName', name);
+            localStorage.setItem('resultSign', sign);
+            localStorage.setItem('resultStone', stone);
+            localStorage.setItem('resultScent', scent);
+
+            // Переходим на страницу результата
+            window.location.href = 'result.html';
+        }
+    </script>
+</body>
+</html>

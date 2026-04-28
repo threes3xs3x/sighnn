@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Калькулятор совместимости по датам</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+            background: #13111c;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .compatibility-detailed-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .compatibility-detailed-title {
+            text-align: center;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .compatibility-detailed-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #c0b0e0;
+            margin-bottom: 50px;
+        }
+        .compatibility-detailed-form-container {
+            background: rgba(45, 38, 65, 0.7);
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .compatibility-detailed-form {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .person-block {
+            background: rgba(35, 28, 50, 0.5);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .person-block h3 { color: #ffd966; margin-bottom: 20px; font-size: 1.3em; }
+        .form-row { display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+        .form-row .form-group { flex: 1; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.9em; color: #ffd966; font-weight: 600; }
+        input {
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(220, 190, 255, 0.4);
+            background: rgba(30, 25, 45, 0.9);
+            color: #ffffff;
+            font-size: 1em;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn { background: linear-gradient(135deg, #6d5a9a, #4a3a70); color: #ffffff; }
+        .secondary-btn { background: rgba(55, 48, 75, 0.8); color: #e8d9ff; text-decoration: none; }
+        .result-percent { text-align: center; margin-bottom: 40px; }
+        .percent-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #6d5a9a, #4a3a70);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffd966;
+        }
+        .percent-circle span { font-size: 3em; font-weight: 700; color: #ffd966; }
+        .result-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .breakdown-item {
+            background: rgba(45, 38, 65, 0.7);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+        .breakdown-item h3 { color: #ffd966; font-size: 1.1em; margin-bottom: 10px; }
+        .breakdown-value { font-size: 1.8em; font-weight: 700; color: #ffd966; margin-bottom: 8px; }
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .details-card {
+            background: rgba(45, 38, 65, 0.7);
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .details-card h3 { color: #ffd966; margin-bottom: 15px; }
+        .result-advice {
+            background: rgba(100, 80, 140, 0.2);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ffd966;
+        }
+        .result-advice h3 { color: #ffd966; margin-bottom: 12px; }
+        .result-stones {
+            background: rgba(45, 38, 65, 0.5);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .result-stones h3 { color: #ffd966; margin-bottom: 12px; }
+        .result-footer { text-align: center; margin-top: 30px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .compatibility-detailed-result { animation: fadeIn 0.5s ease; }
+        .header {
+            background: rgba(20, 15, 30, 0.95);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+        .nav-link {
+            color: #c6b5f0;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 25px;
+        }
+        .footer {
+            background: rgba(15, 10, 25, 0.98);
+            border-top: 3px solid rgba(255, 215, 0, 0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 { color: #ffd966; margin-bottom: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li a { color: #c6b5f0; text-decoration: none; cursor: pointer; }
+        .footer-bottom { grid-column: 1/-1; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 215, 0, 0.2); }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .result-breakdown { grid-template-columns: 1fr; }
+            .result-details { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="compatibility-detailed-page">
+            <h1 class="compatibility-detailed-title">💘 Калькулятор совместимости по датам рождения 💘</h1>
+            <p class="compatibility-detailed-subtitle">Введите свои данные и данные партнера — узнайте ваш процент совместимости</p>
+
+            <div class="compatibility-detailed-form-container">
+                <div class="compatibility-detailed-form">
+                    <div class="person-block">
+                        <h3>🌟 Ваши данные</h3>
+                        <div class="form-group">
+                            <label for="person1Name">Ваше имя</label>
+                            <input type="text" id="person1Name" placeholder="Например: Анна" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="person1Date">Дата рождения</label>
+                                <input type="text" id="person1Date" placeholder="ГГГГ-ММ-ДД" maxlength="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="person1Time">Время рождения (опционально)</label>
+                                <input type="time" id="person1Time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="person-block">
+                        <h3>💫 Данные партнера</h3>
+                        <div class="form-group">
+                            <label for="person2Name">Имя партнера</label>
+                            <input type="text" id="person2Name" placeholder="Например: Максим" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="person2Date">Дата рождения</label>
+                                <input type="text" id="person2Date" placeholder="ГГГГ-ММ-ДД" maxlength="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="person2Time">Время рождения (опционально)</label>
+                                <input type="time" id="person2Time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn primary-btn" onclick="calculateDetailedCompatibility()">✨ Рассчитать совместимость ✨</button>
+                </div>
+            </div>
+
+            <div id="compatibilityDetailedResult" class="compatibility-detailed-result" style="display: none;">
+                <div class="result-percent">
+                    <div class="percent-circle"><span id="totalPercent">0</span>%</div>
+                    <p>общая совместимость</p>
+                </div>
+                <div class="result-breakdown">
+                    <div class="breakdown-item"><h3>🔢 Нумерология</h3><div class="breakdown-value" id="numerologyPercent">0%</div><div class="breakdown-desc" id="numerologyDesc"></div></div>
+                    <div class="breakdown-item"><h3>✨ Астрология</h3><div class="breakdown-value" id="astrologyPercent">0%</div><div class="breakdown-desc" id="astrologyDesc"></div></div>
+                    <div class="breakdown-item"><h3>⏰ Временная гармония</h3><div class="breakdown-value" id="timePercent">0%</div><div class="breakdown-desc" id="timeDesc"></div></div>
+                </div>
+                <div class="result-details">
+                    <div class="details-card"><h3>🔮 Число судьбы</h3><p><strong id="person1NameDisplay"></strong>: <span id="person1Number"></span> — <span id="person1NumberDesc"></span></p><p><strong id="person2NameDisplay"></strong>: <span id="person2Number"></span> — <span id="person2NumberDesc"></span></p></div>
+                    <div class="details-card"><h3>⭐ Знаки зодиака</h3><p><strong id="person1NameDisplay2"></strong>: <span id="person1Sign"></span></p><p><strong id="person2NameDisplay2"></strong>: <span id="person2Sign"></span></p></div>
+                </div>
+                <div class="result-advice"><h3>💝 Совет для пары</h3><p id="coupleAdvice"></p></div>
+                <div class="result-stones"><h3>💎 Парные камни-талисманы</h3><p id="coupleStones"></p></div>
+            </div>
+
+            <div class="result-footer">
+                <a href="catalog.html" class="btn secondary-btn">🛍️ Назад в магазин</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section"><h4>✨ Sign of the Times</h4><p>Астрологические талисманы по дате рождения</p></div>
+            <div class="footer-section"><h4>Навигация</h4><ul><li><a href="catalog.html">Магазин</a></li><li><a href="blog.html">Статьи</a></li></ul></div>
+            <div class="footer-section"><h4>Контакты</h4><ul><li><a href="#" onclick="alert('Telegram: @sevenh33ls')">Telegram</a></li></ul></div>
+            <div class="footer-bottom"><p>© 2026 Sign of the Times</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const zodiacCompatibility = {
+            "Овен":{"Овен":85,"Телец":65,"Близнецы":80,"Рак":55,"Лев":90,"Дева":45,"Весы":75,"Скорпион":70,"Стрелец":85,"Козерог":50,"Водолей":75,"Рыбы":55},
+            "Телец":{"Овен":65,"Телец":80,"Близнецы":60,"Рак":85,"Лев":55,"Дева":90,"Весы":65,"Скорпион":75,"Стрелец":50,"Козерог":85,"Водолей":55,"Рыбы":80},
+            "Близнецы":{"Овен":80,"Телец":60,"Близнецы":75,"Рак":55,"Лев":85,"Дева":65,"Весы":90,"Скорпион":50,"Стрелец":80,"Козерог":45,"Водолей":85,"Рыбы":55},
+            "Рак":{"Овен":55,"Телец":85,"Близнецы":55,"Рак":75,"Лев":60,"Дева":70,"Весы":55,"Скорпион":90,"Стрелец":45,"Козерог":65,"Водолей":50,"Рыбы":85},
+            "Лев":{"Овен":90,"Телец":55,"Близнецы":85,"Рак":60,"Лев":75,"Дева":50,"Весы":80,"Скорпион":70,"Стрелец":85,"Козерог":55,"Водолей":65,"Рыбы":50},
+            "Дева":{"Овен":45,"Телец":90,"Близнецы":65,"Рак":70,"Лев":50,"Дева":80,"Весы":55,"Скорпион":75,"Стрелец":45,"Козерог":85,"Водолей":50,"Рыбы":80},
+            "Весы":{"Овен":75,"Телец":65,"Близнецы":90,"Рак":55,"Лев":80,"Дева":55,"Весы":85,"Скорпион":65,"Стрелец":75,"Козерог":55,"Водолей":85,"Рыбы":60},
+            "Скорпион":{"Овен":70,"Телец":75,"Близнецы":50,"Рак":90,"Лев":70,"Дева":75,"Весы":65,"Скорпион":80,"Стрелец":55,"Козерог":70,"Водолей":50,"Рыбы":85},
+            "Стрелец":{"Овен":85,"Телец":50,"Близнецы":80,"Рак":45,"Лев":85,"Дева":45,"Весы":75,"Скорпион":55,"Стрелец":80,"Козерог":55,"Водолей":85,"Рыбы":60},
+            "Козерог":{"Овен":50,"Телец":85,"Близнецы":45,"Рак":65,"Лев":55,"Дева":85,"Весы":55,"Скорпион":70,"Стрелец":55,"Козерог":85,"Водолей":60,"Рыбы":70},
+            "Водолей":{"Овен":75,"Телец":55,"Близнецы":85,"Рак":50,"Лев":65,"Дева":50,"Весы":85,"Скорпион":50,"Стрелец":85,"Козерог":60,"Водолей":80,"Рыбы":55},
+            "Рыбы":{"Овен":55,"Телец":80,"Близнецы":55,"Рак":85,"Лев":50,"Дева":80,"Весы":60,"Скорпион":85,"Стрелец":60,"Козерог":70,"Водолей":55,"Рыбы":85}
+        };
+        const numberDescriptions = {1:"Лидер, независимость",2:"Дипломатичность, партнерство",3:"Творчество, общительность",4:"Стабильность, порядок",5:"Свобода, перемены",6:"Гармония, забота",7:"Мудрость, духовность",8:"Успех, амбиции",9:"Сострадание, завершение"};
+        const numberCompatibility = {1:{1:80,2:60,3:85,4:55,5:90,6:65,7:70,8:75,9:60},2:{1:60,2:85,3:65,4:80,5:55,6:90,7:75,8:60,9:70},3:{1:85,2:65,3:75,4:60,5:80,6:70,7:55,8:85,9:65},4:{1:55,2:80,3:60,4:85,5:50,6:75,7:65,8:70,9:55},5:{1:90,2:55,3:80,4:50,5:70,6:60,7:75,8:65,9:80},6:{1:65,2:90,3:70,4:75,5:60,6:85,7:55,8:80,9:65},7:{1:70,2:75,3:55,4:65,5:75,6:55,7:80,8:60,9:85},8:{1:75,2:60,3:85,4:70,5:65,6:80,7:60,8:75,9:55},9:{1:60,2:70,3:65,4:55,5:80,6:65,7:85,8:55,9:75}};
+        const stonesMap = {"Овен":"Гранат","Телец":"Изумруд","Близнецы":"Агат","Рак":"Жемчуг","Лев":"Янтарь","Дева":"Нефрит","Весы":"Опал","Скорпион":"Гранат","Стрелец":"Бирюза","Козерог":"Оникс","Водолей":"Аметист","Рыбы":"Аквамарин"};
+        const adviceMap = {"Овен":"Будьте терпеливее","Телец":"Ищите золотую середину","Близнецы":"Делитесь мыслями","Рак":"Говорите о чувствах","Лев":"Найдите баланс внимания","Дева":"Принимайте партнера","Весы":"Создавайте гармонию","Скорпион":"Доверяйте партнеру","Стрелец":"Дайте свободу","Козерог":"Будьте легче","Водолей":"Цените уникальность","Рыбы":"Дарите заботу"};
+
+        function getZodiacSign(birthDate) {
+            const date = new Date(birthDate);
+            const day = date.getDate(), month = date.getMonth()+1;
+            if((month==3&&day>=21)||(month==4&&day<=19)) return "Овен";
+            if((month==4&&day>=20)||(month==5&&day<=20)) return "Телец";
+            if((month==5&&day>=21)||(month==6&&day<=20)) return "Близнецы";
+            if((month==6&&day>=21)||(month==7&&day<=22)) return "Рак";
+            if((month==7&&day>=23)||(month==8&&day<=22)) return "Лев";
+            if((month==8&&day>=23)||(month==9&&day<=22)) return "Дева";
+            if((month==9&&day>=23)||(month==10&&day<=22)) return "Весы";
+            if((month==10&&day>=23)||(month==11&&day<=21)) return "Скорпион";
+            if((month==11&&day>=22)||(month==12&&day<=21)) return "Стрелец";
+            if((month==12&&day>=22)||(month==1&&day<=19)) return "Козерог";
+            if((month==1&&day>=20)||(month==2&&day<=18)) return "Водолей";
+            return "Рыбы";
+        }
+        function getDestinyNumber(birthDate) {
+            let sum = birthDate.replace(/-/g,'').split('').reduce((a,b)=>a+parseInt(b),0);
+            while(sum>9) sum = sum.toString().split('').reduce((a,b)=>a+parseInt(b),0);
+            return sum;
+        }
+        function getTimeCompatibility(t1,t2) {
+            if(!t1||!t2) return 50;
+            const diff = Math.abs(parseInt(t1.split(':')[0]) - parseInt(t2.split(':')[0]));
+            if(diff<=2) return 95; if(diff<=4) return 80; if(diff<=6) return 65; if(diff<=8) return 50;
+            return 40;
+        }
+        function calculateDetailedCompatibility() {
+            const name1=document.getElementById('person1Name').value, name2=document.getElementById('person2Name').value;
+            const date1=document.getElementById('person1Date').value, date2=document.getElementById('person2Date').value;
+            const time1=document.getElementById('person1Time').value, time2=document.getElementById('person2Time').value;
+            if(!name1||!name2||!date1||!date2) { alert('Заполните имена и даты'); return; }
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(date1)||!/^\d{4}-\d{2}-\d{2}$/.test(date2)) { alert('Формат даты: ГГГГ-ММ-ДД'); return; }
+            const sign1=getZodiacSign(date1), sign2=getZodiacSign(date2);
+            const astro=zodiacCompatibility[sign1][sign2];
+            const num1=getDestinyNumber(date1), num2=getDestinyNumber(date2);
+            const numer=numberCompatibility[num1][num2];
+            const time= getTimeCompatibility(time1,time2);
+            const total=Math.round(astro*0.5 + numer*0.3 + time*0.2);
+            let curr=0;
+            const interval=setInterval(()=>{ curr+=Math.ceil(total/30); if(curr>=total){ curr=total; clearInterval(interval); } document.getElementById('totalPercent').innerText=curr; },20);
+            document.getElementById('numerologyPercent').innerText=numer+'%';
+            document.getElementById('astrologyPercent').innerText=astro+'%';
+            document.getElementById('timePercent').innerText=time+'%';
+            document.getElementById('numerologyDesc').innerText=`Совместимость чисел ${num1} и ${num2}`;
+            document.getElementById('astrologyDesc').innerText=`Совместимость знаков ${sign1} и ${sign2}`;
+            document.getElementById('timeDesc').innerText=time1&&time2?`Разница ${Math.abs(parseInt(time1.split(':')[0])-parseInt(time2.split(':')[0]))} ч`:'Время не указано';
+            document.getElementById('person1NameDisplay').innerText=name1;
+            document.getElementById('person2NameDisplay').innerText=name2;
+            document.getElementById('person1NameDisplay2').innerText=name1;
+            document.getElementById('person2NameDisplay2').innerText=name2;
+            document.getElementById('person1Number').innerText=num1;
+            document.getElementById('person2Number').innerText=num2;
+            document.getElementById('person1NumberDesc').innerText=numberDescriptions[num1];
+            document.getElementById('person2NumberDesc').innerText=numberDescriptions[num2];
+            document.getElementById('person1Sign').innerText=sign1;
+            document.getElementById('person2Sign').innerText=sign2;
+            document.getElementById('coupleAdvice').innerText=adviceMap[sign1]||"Цените различия друг друга";
+            const s1=stonesMap[sign1], s2=stonesMap[sign2];
+            document.getElementById('coupleStones').innerText=s1===s2?`${s1} (подходит обоим)`:`${s1} и ${s2}`;
+            document.getElementById('compatibilityDetailedResult').style.display='block';
+            document.getElementById('compatibilityDetailedResult').scrollIntoView({behavior:'smooth'});
+        }
+        document.querySelectorAll('#person1Date, #person2Date').forEach(inp=>{
+            inp.addEventListener('input',function(e){
+                let v=e.target.value.replace(/[^\d\-]/g,'');
+                if(v.length>10) v=v.slice(0,10);
+                if(v&&v.includes('-')){ let y=v.split('-')[0]; if(y.length>4){ let p=v.split('-'); p[0]=y.slice(0,4); v=p.join('-').slice(0,10); } }
+                e.target.value=v;
+            });
+        });
+    </script>
+</body>
+</html>

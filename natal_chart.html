@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Натальная карта</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+            background: #13111c;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .natal-chart-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            position: relative;
+            z-index: 10;
+        }
+        .natal-title {
+            text-align: center;
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .natal-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #c0b0e0;
+            margin-bottom: 50px;
+        }
+        .natal-form-container {
+            background: rgba(45, 38, 65, 0.7);
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .natal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-row { display: flex; gap: 20px; flex-wrap: wrap; }
+        .form-row .form-group { flex: 1; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.9em; color: #ffd966; font-weight: 600; }
+        input {
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(220, 190, 255, 0.4);
+            background: rgba(30, 25, 45, 0.9);
+            color: #ffffff;
+            font-size: 1em;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+        }
+        .primary-btn { background: linear-gradient(135deg, #6d5a9a, #4a3a70); color: #ffffff; }
+        .secondary-btn { background: rgba(55, 48, 75, 0.8); color: #e8d9ff; }
+        .natal-result { animation: fadeIn 0.5s ease; }
+        .natal-info {
+            background: rgba(45, 38, 65, 0.85);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .natal-header { text-align: center; margin-bottom: 30px; }
+        .natal-header h2 { color: #ffd966; margin-bottom: 10px; }
+        .natal-planets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .planet-card {
+            background: rgba(55, 45, 75, 0.5);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+        }
+        .planet-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .planet-name { font-size: 1.1em; color: #ffd966; margin-bottom: 8px; }
+        .planet-sign { font-size: 1.4em; color: #e0d0ff; margin-bottom: 12px; font-weight: 500; }
+        .planet-desc { font-size: 0.85em; color: #b0a0d0; line-height: 1.5; }
+        .natal-stones {
+            background: rgba(100, 80, 140, 0.2);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .natal-stones h3 { color: #ffd966; margin-bottom: 15px; }
+        .stones-list { font-size: 1.2em; color: #e0d0ff; font-weight: 500; }
+        .natal-personality { text-align: center; }
+        .natal-personality h3 { color: #ffd966; margin-bottom: 15px; }
+        .natal-personality p { color: #d0c0f0; line-height: 1.7; }
+        .natal-footer { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(220, 190, 255, 0.2); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .header {
+            background: rgba(20, 15, 30, 0.95);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+        .nav-link { color: #c6b5f0; text-decoration: none; font-size: 0.9em; padding: 6px 12px; border-radius: 25px; }
+        .footer {
+            background: rgba(15, 10, 25, 0.98);
+            border-top: 3px solid rgba(255, 215, 0, 0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 { color: #ffd966; margin-bottom: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li a { color: #c6b5f0; text-decoration: none; cursor: pointer; }
+        .footer-bottom { grid-column: 1/-1; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 215, 0, 0.2); }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .natal-planets { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="natal-chart-page">
+            <h1 class="natal-title">🪐 Калькулятор натальной карты 🪐</h1>
+            <p class="natal-subtitle">Введите данные о рождении и узнайте положение планет в момент вашего появления на свет</p>
+
+            <div class="natal-form-container">
+                <div class="natal-form">
+                    <div class="form-group">
+                        <label for="natalName">Ваше имя</label>
+                        <input type="text" id="natalName" placeholder="Например: Анна" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="natalDate">Дата рождения</label>
+                            <input type="text" id="natalDate" placeholder="ГГГГ-ММ-ДД" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="natalTime">Время рождения</label>
+                            <input type="time" id="natalTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="natalPlace">Место рождения (город, страна)</label>
+                        <input type="text" id="natalPlace" placeholder="Например: Минск, Беларусь" required>
+                    </div>
+                    <button type="button" class="btn primary-btn" onclick="calculateNatalChart()">✨ Рассчитать натальную карту ✨</button>
+                </div>
+            </div>
+
+            <div id="natalResult" class="natal-result" style="display: none;">
+                <div class="natal-info">
+                    <div class="natal-header">
+                        <h2 id="natalUserName"></h2>
+                        <p id="natalBirthInfo"></p>
+                    </div>
+                    <div class="natal-planets">
+                        <div class="planet-card"><div class="planet-icon">☀️</div><div class="planet-name">Солнце</div><div class="planet-sign" id="sunSign"></div><div class="planet-desc" id="sunDesc"></div></div>
+                        <div class="planet-card"><div class="planet-icon">🌙</div><div class="planet-name">Луна</div><div class="planet-sign" id="moonSign"></div><div class="planet-desc" id="moonDesc"></div></div>
+                        <div class="planet-card"><div class="planet-icon">⬆️</div><div class="planet-name">Асцендент</div><div class="planet-sign" id="ascSign"></div><div class="planet-desc" id="ascDesc"></div></div>
+                    </div>
+                    <div class="natal-stones"><h3>💎 Ваши камни-талисманы</h3><div class="stones-list" id="natalStones"></div></div>
+                    <div class="natal-personality"><h3>📖 О вашей личности</h3><p id="personalityText"></p></div>
+                </div>
+            </div>
+
+            <div class="natal-footer">
+                <a href="catalog.html" class="btn secondary-btn">🛍️ Назад в магазин</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section"><h4>✨ Sign of the Times</h4><p>Астрологические талисманы по дате рождения</p></div>
+            <div class="footer-section"><h4>Навигация</h4><ul><li><a href="catalog.html">Магазин</a></li><li><a href="blog.html">Статьи</a></li></ul></div>
+            <div class="footer-section"><h4>Контакты</h4><ul><li><a href="#" onclick="alert('Telegram: @sevenh33ls')">Telegram</a></li></ul></div>
+            <div class="footer-bottom"><p>© 2026 Sign of the Times</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const zodiacSigns = { aries:"Овен", taurus:"Телец", gemini:"Близнецы", cancer:"Рак", leo:"Лев", virgo:"Дева", libra:"Весы", scorpio:"Скорпион", sagittarius:"Стрелец", capricorn:"Козерог", aquarius:"Водолей", pisces:"Рыбы" };
+        const sunDesc = { "Овен":"Вы — прирожденный лидер. Энергичны, смелы.", "Телец":"Цените стабильность и комфорт.", "Близнецы":"Любознательны и общительны.", "Рак":"Эмоциональны и заботливы.", "Лев":"Щедры и харизматичны.", "Дева":"Внимательны к деталям.", "Весы":"Ищете гармонию и баланс.", "Скорпион":"Страстны и загадочны.", "Стрелец":"Свободолюбивы и оптимистичны.", "Козерог":"Амбициозны и дисциплинированы.", "Водолей":"Оригинальны и независимы.", "Рыбы":"Мечтательны и сострадательны." };
+        const moonDesc = { "Овен":"Эмоции быстры и импульсивны.","Телец":"Эмоционально стабильны.","Близнецы":"Чувства изменчивы.","Рак":"Очень чувствительны.","Лев":"Нуждаетесь в признании.","Дева":"Анализируете свои чувства.","Весы":"Стремитесь к гармонии.","Скорпион":"Эмоции глубоки и интенсивны.","Стрелец":"Эмоционально свободны.","Козерог":"Сдержаны в проявлении чувств.","Водолей":"Эмоционально независимы.","Рыбы":"Очень эмпатичны." };
+        const ascDesc = { "Овен":"Энергичный и напористый","Телец":"Спокойный и надежный","Близнецы":"Общительный и любопытный","Рак":"Мягкий и заботливый","Лев":"Уверенный и гордый","Дева":"Аккуратный и организованный","Весы":"Дипломатичный и обаятельный","Скорпион":"Загадочный и интенсивный","Стрелец":"Оптимистичный и открытый","Козерог":"Серьезный и ответственный","Водолей":"Необычный и независимый","Рыбы":"Мечтательный и рассеянный" };
+        const stonesMap = { "Овен":"Гранат, Рубин","Телец":"Изумруд, Розовый кварц","Близнецы":"Агат, Цитрин","Рак":"Жемчуг, Лунный камень","Лев":"Янтарь, Рубин","Дева":"Нефрит, Яшма","Весы":"Опал, Аквамарин","Скорпион":"Гранат, Оникс","Стрелец":"Бирюза, Лазурит","Козерог":"Оникс, Малахит","Водолей":"Аметист, Лазурит","Рыбы":"Аквамарин, Жемчуг" };
+
+        function getZodiac(date) {
+            const d = date.getDate(), m = date.getMonth()+1;
+            if((m==3&&d>=21)||(m==4&&d<=19)) return "Овен";
+            if((m==4&&d>=20)||(m==5&&d<=20)) return "Телец";
+            if((m==5&&d>=21)||(m==6&&d<=20)) return "Близнецы";
+            if((m==6&&d>=21)||(m==7&&d<=22)) return "Рак";
+            if((m==7&&d>=23)||(m==8&&d<=22)) return "Лев";
+            if((m==8&&d>=23)||(m==9&&d<=22)) return "Дева";
+            if((m==9&&d>=23)||(m==10&&d<=22)) return "Весы";
+            if((m==10&&d>=23)||(m==11&&d<=21)) return "Скорпион";
+            if((m==11&&d>=22)||(m==12&&d<=21)) return "Стрелец";
+            if((m==12&&d>=22)||(m==1&&d<=19)) return "Козерог";
+            if((m==1&&d>=20)||(m==2&&d<=18)) return "Водолей";
+            return "Рыбы";
+        }
+        function getMoonSign(date) {
+            const dayOfYear = Math.floor((date - new Date(date.getFullYear(),0,0))/86400000);
+            const signs = ["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"];
+            return signs[Math.floor(dayOfYear * 12 / 365) % 12];
+        }
+        function getAscendant(time) {
+            const h = parseInt(time.split(':')[0]);
+            if(h>=3&&h<7) return "Овен"; if(h>=7&&h<11) return "Телец"; if(h>=11&&h<15) return "Близнецы";
+            if(h>=15&&h<19) return "Рак"; if(h>=19&&h<21) return "Лев"; if(h>=21&&h<23) return "Дева";
+            if(h>=23||h<1) return "Весы"; if(h>=1&&h<3) return "Скорпион";
+            return "Стрелец";
+        }
+        function calculateNatalChart() {
+            const name = document.getElementById('natalName').value;
+            const dateStr = document.getElementById('natalDate').value;
+            const time = document.getElementById('natalTime').value;
+            const place = document.getElementById('natalPlace').value;
+            if(!name||!dateStr||!time||!place) { alert('Заполните все поля'); return; }
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) { alert('Формат даты: ГГГГ-ММ-ДД'); return; }
+            const date = new Date(dateStr);
+            if(isNaN(date)) { alert('Некорректная дата'); return; }
+            const sun = getZodiac(date);
+            const moon = getMoonSign(date);
+            const asc = getAscendant(time);
+            document.getElementById('natalResult').style.display = 'block';
+            document.getElementById('natalUserName').innerHTML = `✨ ${name}, ваша натальная карта ✨`;
+            document.getElementById('natalBirthInfo').innerHTML = `${dateStr} в ${time}, ${place}`;
+            document.getElementById('sunSign').innerHTML = sun;
+            document.getElementById('sunDesc').innerHTML = sunDesc[sun];
+            document.getElementById('moonSign').innerHTML = moon;
+            document.getElementById('moonDesc').innerHTML = moonDesc[moon];
+            document.getElementById('ascSign').innerHTML = asc;
+            document.getElementById('ascDesc').innerHTML = ascDesc[asc];
+            document.getElementById('natalStones').innerHTML = stonesMap[sun] || "Аметист";
+            document.getElementById('personalityText').innerHTML = `Ваша солнечная природа — ${sunDesc[sun].toLowerCase()} Лунная натура — ${moonDesc[moon].toLowerCase()} Люди видят в вас ${ascDesc[asc].toLowerCase()}. Это сочетание делает вас уникальной личностью.`;
+            document.getElementById('natalResult').scrollIntoView({ behavior: 'smooth' });
+        }
+        document.getElementById('natalDate').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/[^\d\-]/g,'');
+            if(v.length>10) v=v.slice(0,10);
+            if(v&&v.includes('-')){ let y=v.split('-')[0]; if(y.length>4){ let p=v.split('-'); p[0]=y.slice(0,4); v=p.join('-').slice(0,10); } }
+            e.target.value=v;
+        });
+    </script>
+</body>
+</html>

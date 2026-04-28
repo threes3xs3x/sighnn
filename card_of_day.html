@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times - Карта дня</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #13111c;
+            min-height: 100vh;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSymbols 60s infinite alternate ease-in-out;
+        }
+        @keyframes floatSymbols {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(2%, -1%) rotate(2deg); }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15px 25px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .card-of-day-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .card-title {
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #c0b0e0;
+            margin-bottom: 50px;
+        }
+        .card-form-container {
+            background: rgba(45, 38, 65, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(220, 190, 255, 0.25);
+        }
+        .card-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        label {
+            font-size: 0.9em;
+            color: #ffd966;
+            font-weight: 600;
+        }
+        input, select {
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(220, 190, 255, 0.4);
+            background: rgba(30, 25, 45, 0.9);
+            color: #ffffff;
+            font-size: 1em;
+        }
+        .form-hint {
+            font-size: 0.8em;
+            color: #8a7aa5;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a 0%, #4a3a70 100%);
+            color: #ffffff;
+        }
+        .secondary-btn {
+            background: rgba(55, 48, 75, 0.8);
+            border: 1px solid rgba(210, 180, 255, 0.4);
+            color: #e8d9ff;
+        }
+        .card-result {
+            animation: fadeIn 0.5s ease;
+        }
+        .card-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(220, 190, 255, 0.2);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header {
+            background: rgba(20, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.3em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #e6d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+            margin-right: 100px;
+        }
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            color: #c6b5f0;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 25px;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(160, 130, 220, 0.15);
+        }
+        .main-content {
+            padding-top: 80px;
+            min-height: calc(100vh - 150px);
+            width: 100%;
+        }
+        .footer {
+            background: rgba(15, 10, 25, 0.98);
+            border-top: 3px solid rgba(255, 215, 0, 0.2);
+            padding: 40px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .footer-section h4 {
+            color: #ffd966;
+            margin-bottom: 20px;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        .footer-section ul li a {
+            color: #c6b5f0;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .footer-section ul li a:hover {
+            color: #ffd966;
+        }
+        .footer-bottom {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 10px; }
+            .nav { justify-content: center; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">✨ Sign of the Times</div>
+            <nav class="nav">
+                <a href="catalog.html" class="nav-link">Магазин</a>
+                <a href="blog.html" class="nav-link">Статьи</a>
+                <a href="horoscope.html" class="nav-link">Гороскопы</a>
+                <a href="compatibility.html" class="nav-link">Совместимость</a>
+                <a href="podcasts.html" class="nav-link">Подкасты</a>
+                <a href="natal_chart.html" class="nav-link">Натальная карта</a>
+                <a href="card_of_day.html" class="nav-link">Карта дня</a>
+                <a href="compatibility_detailed.html" class="nav-link">Любовный калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card-of-day-page">
+            <h1 class="card-title">🔮 Карта дня 🔮</h1>
+            <p class="card-subtitle">Получите персональный прогноз на сегодня — карта Таро + астрологический совет</p>
+
+            <div class="card-form-container">
+                <div class="card-form">
+                    <div class="form-group">
+                        <label for="userName">Ваше имя</label>
+                        <input type="text" id="userName" placeholder="Например: Анна" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userZodiac">Ваш знак зодиака</label>
+                        <select id="userZodiac" required>
+                            <option value="">Выберите знак</option>
+                            <option value="Овен">♈ Овен</option>
+                            <option value="Телец">♉ Телец</option>
+                            <option value="Близнецы">♊ Близнецы</option>
+                            <option value="Рак">♋ Рак</option>
+                            <option value="Лев">♌ Лев</option>
+                            <option value="Дева">♍ Дева</option>
+                            <option value="Весы">♎ Весы</option>
+                            <option value="Скорпион">♏ Скорпион</option>
+                            <option value="Стрелец">♐ Стрелец</option>
+                            <option value="Козерог">♑ Козерог</option>
+                            <option value="Водолей">♒ Водолей</option>
+                            <option value="Рыбы">♓ Рыбы</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userBirthDate">Дата рождения (для точного прогноза)</label>
+                        <input type="text" id="userBirthDate" placeholder="ГГГГ-ММ-ДД" maxlength="10">
+                        <small class="form-hint">Необязательно, но сделает прогноз точнее</small>
+                    </div>
+
+                    <button type="button" class="btn primary-btn" onclick="getCardOfDay()">🔮 Получить карту дня 🔮</button>
+                </div>
+            </div>
+
+            <div id="cardResult" class="card-result" style="display: none;">
+                <div class="today-info">
+                    <p>Сегодня: <span id="todayDate"></span></p>
+                </div>
+
+                <div style="background: #0a0a14; border: 2px solid #ffd966; border-radius: 24px; padding: 25px; margin-bottom: 25px; text-align: center;">
+                    <div style="font-size: 5em; margin-bottom: 20px;" id="cardIcon"></div>
+                    <div style="color: #ffd966; font-size: 2em; font-weight: 600; margin-bottom: 20px;" id="cardName"></div>
+                    <div style="color: #e0e0ff; font-size: 1.05em; line-height: 1.5;" id="cardDescription"></div>
+                </div>
+
+                <div style="background: #0a0a14; border: 2px solid #ffd966; border-left: 6px solid #ffd966; border-radius: 24px; padding: 25px; margin-bottom: 25px;">
+                    <h3 style="color: #ffd966; margin-bottom: 12px;">✨ Астрологический совет для <span id="userZodiacName"></span> ✨</h3>
+                    <p style="color: #e0e0ff; font-size: 1.05em; line-height: 1.5;" id="zodiacAdvice"></p>
+                </div>
+
+                <div style="background: #0a0a14; border: 2px solid #ffd966; border-radius: 24px; padding: 25px; margin-bottom: 25px; text-align: center;">
+                    <h3 style="color: #ffd966; margin-bottom: 12px;">💎 Ваши камни-талисманы дня</h3>
+                    <p style="color: #e0e0ff; font-size: 1.2em; font-weight: 500;" id="stonesOfDay"></p>
+                </div>
+
+                <div style="background: #0a0a14; border: 2px dashed #ffd966; border-radius: 24px; padding: 25px; text-align: center;">
+                    <h3 style="color: #ffd966; margin-bottom: 12px;">🌟 Аффирмация дня</h3>
+                    <p style="color: #e0e0ff; font-size: 1.2em; font-style: italic;" id="affirmation"></p>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <a href="catalog.html" class="btn secondary-btn">🛍️ Назад в магазин</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>✨ Sign of the Times</h4>
+                <p>Астрологические талисманы, подобранные специально для вас по дате рождения</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="catalog.html">Магазин</a></li>
+                    <li><a href="blog.html">Статьи</a></li>
+                    <li><a href="horoscope.html">Гороскопы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Помощь</h4>
+                <ul>
+                    <li><a href="#" onclick="alert('О нас: астрологический магазин Sign of the Times')">О нас</a></li>
+                    <li><a href="#" onclick="alert('Доставка: почта, СДЭК, Европочта')">Доставка</a></li>
+                    <li><a href="#" onclick="alert('Контакты: Telegram @sevenh33ls')">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Sign of the Times — астрологические талисманы</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const tarotCards = [
+            { id: 0, name: "Маг", icon: "🧙‍♂️", description: "Сегодня у вас есть все ресурсы для достижения целей. Действуйте уверенно и не сомневайтесь в своих силах. Новые начинания будут успешными." },
+            { id: 1, name: "Верховная Жрица", icon: "🧙‍♀️", description: "Прислушайтесь к своей интуиции сегодня. Ответы на важные вопросы уже внутри вас. Доверьтесь внутреннему голосу." },
+            { id: 2, name: "Императрица", icon: "👸", description: "День творчества и заботы о себе. Займитесь тем, что приносит радость. Хорошее время для саморазвития и новых проектов." },
+            { id: 3, name: "Император", icon: "🤴", description: "Сегодня важно взять ответственность за свою жизнь. Будьте решительны и структурированы. Порядок во всем — ключ к успеху." },
+            { id: 4, name: "Иерофант", icon: "🙏", description: "Хороший день для обучения и духовных практик. Прислушайтесь к советам старших или наставников." },
+            { id: 5, name: "Влюбленные", icon: "💑", description: "Сегодня вас ждут важные решения, особенно в отношениях. Слушайте сердце, но не забывайте про разум." },
+            { id: 6, name: "Колесница", icon: "🚀", description: "День движения вперед! Препятствия будут преодолены. Действуйте решительно и верьте в победу." },
+            { id: 7, name: "Сила", icon: "🦁", description: "Ваша внутренняя сила сегодня на пике. Справляйтесь с трудностями терпением и любовью, а не агрессией." },
+            { id: 8, name: "Отшельник", icon: "🧘", description: "День уединения и размышлений. Побыть наедине с собой — лучший способ найти ответы на волнующие вопросы." },
+            { id: 9, name: "Колесо Фортуны", icon: "🎡", description: "Сегодня все может измениться! Будьте открыты к сюрпризам судьбы. Удача на вашей стороне." }
+        ];
+
+        const zodiacAdvice = {
+            "Овен": "Ваша энергия сегодня на подъеме. Направьте ее в конструктивное русло — начните что-то новое!",
+            "Телец": "День для комфорта и удовольствий. Позвольте себе маленькие радости и не торопитесь.",
+            "Близнецы": "Общение будет ключевым. Новые знакомства принесут пользу и вдохновение.",
+            "Рак": "Сегодня важно уделить внимание дому и семье. Забота о близких вернется сторицей.",
+            "Лев": "Вас ждет день признания! Не бойтесь быть в центре внимания и делиться своими талантами.",
+            "Дева": "Хороший день для наведения порядка в делах. Систематизация принесет плоды.",
+            "Весы": "Ищите гармонию во всем. Сегодня удачное время для переговоров и примирения.",
+            "Скорпион": "Ваша интуиция сегодня особенно остра. Доверяйте ей и не бойтесь глубины.",
+            "Стрелец": "День приключений и новых горизонтов. Не отказывайтесь от спонтанных предложений!",
+            "Козерог": "Время для карьерных достижений. Ваше упорство будет вознаграждено.",
+            "Водолей": "Нестандартные идеи сегодня приведут к успеху. Думайте за пределами шаблонов.",
+            "Рыбы": "День творчества и мечтаний. Займитесь искусством или просто помечтайте о будущем."
+        };
+
+        const stonesMap = {
+            "Овен": "Гранат, Рубин",
+            "Телец": "Изумруд, Розовый кварц",
+            "Близнецы": "Агат, Цитрин",
+            "Рак": "Жемчуг, Лунный камень",
+            "Лев": "Янтарь, Рубин",
+            "Дева": "Нефрит, Яшма",
+            "Весы": "Опал, Аквамарин",
+            "Скорпион": "Гранат, Оникс",
+            "Стрелец": "Бирюза, Лазурит",
+            "Козерог": "Оникс, Малахит",
+            "Водолей": "Аметист, Лазурит",
+            "Рыбы": "Аквамарин, Жемчуг"
+        };
+
+        const affirmations = {
+            0: "Я действую уверенно и достигаю своих целей.",
+            1: "Я доверяю своей интуиции и внутренней мудрости.",
+            2: "Я творю свою реальность с любовью и радостью.",
+            3: "Я беру ответственность за свою жизнь.",
+            4: "Я открыт для знаний и духовного роста.",
+            5: "Я делаю выбор сердцем, слушая разум.",
+            6: "Я преодолеваю любые препятствия на своем пути.",
+            7: "Моя сила — в терпении и любви.",
+            8: "Я нахожу ответы внутри себя.",
+            9: "Я открыт переменам и удаче."
+        };
+
+        function getCardByDate(date) {
+            if (!date) return Math.floor(Math.random() * tarotCards.length);
+            const parts = date.split('-');
+            if (parts.length !== 3) return Math.floor(Math.random() * tarotCards.length);
+            const day = parseInt(parts[2]);
+            const month = parseInt(parts[1]);
+            const year = parseInt(parts[0]);
+            const sum = day + month + year;
+            return sum % tarotCards.length;
+        }
+
+        function getTodayDate() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthDateInput = document.getElementById('userBirthDate');
+            if (birthDateInput) {
+                birthDateInput.addEventListener('input', function(e) {
+                    let value = e.target.value;
+                    value = value.replace(/[^\d\-]/g, '');
+                    if (value.length > 10) value = value.slice(0, 10);
+                    if (value && value.includes('-')) {
+                        let year = value.split('-')[0];
+                        if (year.length > 4) {
+                            let parts = value.split('-');
+                            parts[0] = year.slice(0, 4);
+                            value = parts.join('-');
+                            if (value.length > 10) value = value.slice(0, 10);
+                        }
+                    }
+                    e.target.value = value;
+                });
+            }
+        });
+
+        function getCardOfDay() {
+            const name = document.getElementById('userName').value;
+            const zodiac = document.getElementById('userZodiac').value;
+            const birthDate = document.getElementById('userBirthDate').value;
+
+            if (!name) { alert('Пожалуйста, укажите ваше имя'); return; }
+            if (!zodiac) { alert('Пожалуйста, выберите ваш знак зодиака'); return; }
+            if (birthDate) {
+                const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+                if (!datePattern.test(birthDate)) {
+                    alert('Дата должна быть в формате ГГГГ-ММ-ДД, например: 1990-05-15');
+                    return;
+                }
+            }
+
+            const cardIndex = getCardByDate(birthDate);
+            const card = tarotCards[cardIndex];
+            const advice = zodiacAdvice[zodiac] || "Сегодня прекрасный день для новых начинаний!";
+            const stones = stonesMap[zodiac] || "Аметист";
+            const affirmation = affirmations[cardIndex] || "Я благодарен за этот день и все его возможности.";
+
+            document.getElementById('cardResult').style.display = 'block';
+            document.getElementById('todayDate').innerHTML = getTodayDate();
+            document.getElementById('cardIcon').innerHTML = card.icon;
+            document.getElementById('cardName').innerHTML = card.name;
+            document.getElementById('cardDescription').innerHTML = card.description;
+            document.getElementById('userZodiacName').innerHTML = zodiac;
+            document.getElementById('zodiacAdvice').innerHTML = advice;
+            document.getElementById('stonesOfDay').innerHTML = stones;
+            document.getElementById('affirmation').innerHTML = affirmation;
+            document.getElementById('cardResult').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

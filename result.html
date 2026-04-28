@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign of the Times — Ваш камень-талисман</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дублирую стили для страницы результата */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #13111c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #f0e6ff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.25'%3E%3Cpath d='M30 30 L70 70 M70 30 L30 70' stroke='%23b89fff' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23b89fff' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatSymbols 60s infinite alternate ease-in-out;
+        }
+        @keyframes floatSymbols {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(2%, -1%) rotate(2deg); }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15px 25px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .result-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .result-title {
+            font-size: 2.2em;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 15px 40px;
+            background: rgba(55, 45, 80, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            border: 1px solid rgba(220, 190, 255, 0.3);
+            text-align: center;
+        }
+        .result-cards {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .result-item {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(45, 38, 65, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 30px 15px 35px;
+            text-align: center;
+            border: 1px solid rgba(220, 190, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .result-label {
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #c9b5f0;
+            margin-bottom: 20px;
+        }
+        .result-value {
+            font-size: 2.8em;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        .result-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .primary-btn {
+            background: linear-gradient(135deg, #6d5a9a 0%, #4a3a70 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .secondary-btn {
+            background: rgba(55, 48, 75, 0.8);
+            border: 1px solid rgba(210, 180, 255, 0.4);
+            color: #e8d9ff;
+        }
+        .subscription-compact {
+            background: rgba(45, 38, 65, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px 8px 8px 25px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .subscription-row {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            min-width: 280px;
+        }
+        .subscription-row input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(210, 180, 255, 0.3);
+            background: rgba(30, 25, 45, 0.9);
+            color: #ffffff;
+        }
+        .go-to-shop {
+            text-align: center;
+        }
+        .shop-note {
+            color: #c6b0f0;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        .already-subscribed {
+            color: #ffd966;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <div class="result-title">
+            <span id="resultName"></span>, ваш талисман:
+        </div>
+
+        <div class="result-cards">
+            <div class="result-item">
+                <div class="result-label">Знак зодиака</div>
+                <div class="result-value" id="resultSign"></div>
+            </div>
+            <div class="result-item">
+                <div class="result-label">Камень</div>
+                <div class="result-value" id="resultStone"></div>
+            </div>
+            <div class="result-item">
+                <div class="result-label">Аромат</div>
+                <div class="result-value" id="resultScent"></div>
+            </div>
+        </div>
+
+        <div class="result-buttons">
+            <button class="btn primary-btn" onclick="orderSet()">✨ Заказать набор</button>
+            <a href="index.html" class="btn secondary-btn">⟲ Заполнить данные еще раз</a>
+        </div>
+
+        <div class="subscription-compact" id="subscriptionBlock">
+            <h3>🌙 Получить гороскоп на неделю</h3>
+            <div class="subscription-row">
+                <input type="email" id="subscribeEmail" placeholder="Ваш email">
+                <button class="btn small-btn" onclick="subscribeUser()">Подписаться</button>
+            </div>
+        </div>
+
+        <div class="go-to-shop">
+            <a href="catalog.html" class="btn primary-btn">🛍️ Перейти в магазин</a>
+            <p class="shop-note">Если вы захотите заказать этот набор позже, просто сделайте это с данной страницы</p>
+        </div>
+    </div>
+
+    <script>
+        // Загружаем данные из localStorage
+        const userName = localStorage.getItem('resultName') || 'Друг';
+        const userSign = localStorage.getItem('resultSign') || 'не определён';
+        const userStone = localStorage.getItem('resultStone') || 'Аметист';
+        const userScent = localStorage.getItem('resultScent') || 'Лаванда';
+
+        document.getElementById('resultName').innerText = userName;
+        document.getElementById('resultSign').innerText = userSign;
+        document.getElementById('resultStone').innerText = userStone;
+        document.getElementById('resultScent').innerText = userScent;
+
+        // Проверяем, подписан ли пользователь (простая имитация)
+        let isSubscribed = localStorage.getItem('isSubscribed') === 'true';
+
+        if (isSubscribed) {
+            document.getElementById('subscriptionBlock').innerHTML = `
+                <h3>✅ Вы уже подписаны на рассылку!</h3>
+                <p class="already-subscribed">Гороскопы и прогнозы будут приходить на вашу почту</p>
+            `;
+        }
+
+        function orderSet() {
+            const message = `Здравствуйте! Хочу заказать набор: камень ${userStone}, аромат ${userScent}`;
+            window.open(`https://t.me/sevenh33ls?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function subscribeUser() {
+            const email = document.getElementById('subscribeEmail').value;
+            if (!email) {
+                alert('Пожалуйста, введите email');
+                return;
+            }
+            localStorage.setItem('isSubscribed', 'true');
+            alert(`Спасибо за подписку, ${userName}! Гороскопы будут приходить на ${email}`);
+            location.reload();
+        }
+    </script>
+</body>
+</html>
